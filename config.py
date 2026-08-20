@@ -61,18 +61,19 @@ TEST_SPLIT = 0.15  # fraction of full dataset
 IMG_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp", ".JPG", ".JPEG", ".PNG")
 
 # ---------------------------------------------------------------------------
-# Training settings (kept moderate so all 5 models fit inside one Kaggle
-# GPU session; increase if you have quota to spare)
+# Training settings (Round 3 tuning: pulled epochs back slightly from Round 2
+# since the curves were already converging, and pushed the fine-tune unfreeze
+# fraction up further since that was the lever with the most headroom left)
 # ---------------------------------------------------------------------------
-EPOCHS_HEAD = 17          # phase 1: frozen backbone, train classifier head
-EPOCHS_FINE_TUNE = 28    # phase 2: unfreeze top layers, fine-tune
-FINE_TUNE_UNFREEZE_FRACTION = 0.60  # unfreeze last 30% of backbone layers
+EPOCHS_HEAD = 15          # phase 1: frozen backbone, train classifier head
+EPOCHS_FINE_TUNE = 25     # phase 2: unfreeze top layers, fine-tune
+FINE_TUNE_UNFREEZE_FRACTION = 0.75  # unfreeze last 75% of backbone layers
 
 LR_HEAD = 1e-3
 LR_FINE_TUNE = 1e-5
 
-EARLY_STOPPING_PATIENCE = 7
-REDUCE_LR_PATIENCE = 4
+EARLY_STOPPING_PATIENCE = 6
+REDUCE_LR_PATIENCE = 3
 REDUCE_LR_FACTOR = 0.5
 
 DROPOUT_RATE = 0.3
