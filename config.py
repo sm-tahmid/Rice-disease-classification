@@ -65,9 +65,9 @@ IMG_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp", ".JPG", ".JPEG", ".PNG")
 # since the curves were already converging, and pushed the fine-tune unfreeze
 # fraction up further since that was the lever with the most headroom left)
 # ---------------------------------------------------------------------------
-EPOCHS_HEAD = 15          # phase 1: frozen backbone, train classifier head
-EPOCHS_FINE_TUNE = 25     # phase 2: unfreeze top layers, fine-tune
-FINE_TUNE_UNFREEZE_FRACTION = 0.75  # unfreeze last 75% of backbone layers
+EPOCHS_HEAD = 16          # phase 1: frozen backbone, train classifier head
+EPOCHS_FINE_TUNE = 27     # phase 2: unfreeze top layers, fine-tune
+FINE_TUNE_UNFREEZE_FRACTION = 0.80  # unfreeze last 75% of backbone layers
 
 LR_HEAD = 1e-3
 LR_FINE_TUNE = 1e-5
